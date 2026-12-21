@@ -1,5 +1,10 @@
 name: Windows Release
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
   release:
     types: [published]
 permissions:
@@ -28,7 +33,19 @@ jobs:
           (cd dist && zip -qr crunchyroll-downloader-windows-x64.zip crunchyroll-downloader)
           (cd dist && sha256sum crunchyroll-downloader-windows-x64.zip > SHA256SUMS.txt)
       - name: Attach release files
+        if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
         run: gh release upload "$TAG" dist/crunchyroll-downloader-windows-x64.zip dist/SHA256SUMS.txt --clobber
+      - name: Publish initial Windows release
+        if: github.event_name != 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v1.5.1-windows.1
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; preserving existing version."
+          else
+            gh release create "$TAG" dist/crunchyroll-downloader-windows-x64.zip dist/SHA256SUMS.txt --target "${{ github.sha }}" --title "Windows Edition v1.5.1-windows.1" --notes "Windows x64 package with episode, season and batch launchers. Includes source and a freshly built executable. Requires FFmpeg and authorized runtime credentials. Saved tokens, private keys, and device provisioning files are not included. See README for setup." --latest
+          fi
