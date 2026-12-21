@@ -1,0 +1,22 @@
+.idea
+.DS_Store
+
+# Widevine stuff
+*.wvd
+client_id.bin
+private_key.pem
+
+*.mkv
+
+# Compiled binaries
+/crunchyroll-downloader
+*.exe
+
+# Local credentials and release artifacts
+.etp_rt
+.env
+.env.*
+*.pem
+*.key
+*.zip
+dist/

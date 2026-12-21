@@ -22,7 +22,8 @@ A command-line Go project with convenient Windows launchers for working with ind
 2. Extract it into a folder you can write to.
 3. Install FFmpeg and make sure `ffmpeg.exe` is available on your PATH.
 4. Ensure the D: drive exists and you have permission to write to it.
-5. Use the launcher that fits your task (see the table below).
+5. Configure the authorized client environment variable described below.
+6. Use the launcher that fits your task (see the table below).
 
 ### Requirements
 
@@ -32,6 +33,7 @@ A command-line Go project with convenient Windows launchers for working with ind
 | [FFmpeg](https://www.ffmpeg.org/download.html) | Media processing and MKV output |
 | [Go 1.25+](https://go.dev/dl/) | Building from source only; not required for the prebuilt executable |
 | Authorized Crunchyroll account | Authentication via the account's `etp_rt` value |
+| Authorized client configuration | Supply your own authorized client authorization header in the `CRUNCHYROLL_CLIENT_AUTHORIZATION` environment variable before running |
 | Authorized media device credentials | Required by the existing media-processing implementation; not bundled or distributed |
 
 To install FFmpeg on Windows using Winget:
@@ -45,6 +47,10 @@ Open a new terminal and verify:
 ```powershell
 ffmpeg -version
 ```
+
+### Client configuration
+
+The original source contained an embedded authorization credential. For safe public distribution, this edition no longer includes it. You must supply your own authorized client configuration via the environment variable `CRUNCHYROLL_CLIENT_AUTHORIZATION`. Do not share or upload its value. If you do not have authorized credentials, use the official service instead.
 
 ### Launchers
 
@@ -97,7 +103,7 @@ go test ./...
 
 ## Privacy and security
 
-Release packages intentionally exclude saved account tokens, private keys and device provisioning files. Never commit these files, share tokens, or post unredacted debug logs. The application does not include any account credentials in this repository.
+Release packages intentionally exclude saved account tokens, private keys and device provisioning files. Never commit these files, share tokens, or post unredacted debug logs. No saved account token or private device credentials are included in this repository. The original hard-coded authorization credential has been removed; the release is rebuilt from the sanitized source.
 
 ## Credits and license
 
