@@ -52,6 +52,23 @@ ffmpeg -version
 
 The original source contained an embedded authorization credential. For safe public distribution, this edition no longer includes it. You must supply your own authorized client configuration via the environment variable `CRUNCHYROLL_CLIENT_AUTHORIZATION`. Do not share or upload its value. If you do not have authorized credentials, use the official service instead.
 
+### How do I get my `etp_rt` cookie?
+
+Only use your own authorized account.
+
+1. Go to [Crunchyroll](https://www.crunchyroll.com/) and sign in to your account.
+2. Open Developer Tools by pressing `F12` or `Ctrl + Shift + I`.
+3. Find cookies in your browser:
+   - **Chrome, Brave, or Edge:** Open **Application** → **Storage** → **Cookies**.
+   - **Firefox:** Open **Storage** → **Cookies**.
+4. Select the Crunchyroll domain and search for `etp_rt`.
+5. Copy the cookie's **Value** and provide it privately to your local launcher when requested.
+
+![Illustrative developer tools view showing the etp_rt cookie with its value redacted](docs/etp-rt-cookie-example.svg)
+
+> [!CAUTION]
+> Your `etp_rt` cookie is an account authentication credential. Treat it like a password. Never share its value, include it in screenshots, or commit your `.etp_rt` file to GitHub.
+
 ### Launchers
 
 | File | Purpose | Settings |
