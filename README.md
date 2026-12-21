@@ -64,7 +64,7 @@ Only use your own authorized account.
 4. Select the Crunchyroll domain and search for `etp_rt`.
 5. Copy the cookie's **Value** and provide it privately to your local launcher when requested.
 
-![Illustrative developer tools view showing the etp_rt cookie with its value redacted](docs/etp-rt-cookie-example.svg)
+![Crunchyroll browser developer tools showing the etp_rt cookie location](docs/etp-rt-cookie.webp)
 
 > [!CAUTION]
 > Your `etp_rt` cookie is an account authentication credential. Treat it like a password. Never share its value, include it in screenshots, or commit your `.etp_rt` file to GitHub.
